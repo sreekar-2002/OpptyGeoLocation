@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoPulse | Smart Location Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">📍</div>
+                GeoPulse
+            </div>
+            <div class="status">
+                <div id="statusDot" class="dot"></div>
+                <span id="statusText">GPS Offline</span>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Position Card -->
+            <div class="card col-main">
+                <div class="card-title"><span>📡</span> Current Position</div>
+                <div class="coord-display">
+                    <div class="coord-item">
+                        <span class="val" id="lat">--.----</span>
+                        <span class="label">Latitude</span>
+                    </div>
+                    <div class="coord-item">
+                        <span class="val" id="lon">--.----</span>
+                        <span class="label">Longitude</span>
+                    </div>
+                </div>
+                <div class="map-container">
+                    <div id="mapLoader" class="loader"><div class="spinner"></div></div>
+                    <iframe id="mapFrame" src="about:blank"></iframe>
+                </div>
+            </div>
+
+            <!-- Discovery Card -->
+            <div class="card col-side">
+                <div class="card-title"><span>💡</span> Smart Discovery</div>
+                <p class="subtitle">Find essentials around you instantly.</p>
+                <div class="chips-container" id="suggestions">
+                    <div class="chip" data-query="Restaurants">🍕 Restaurants</div>
+                    <div class="chip" data-query="Hospitals">🏥 Hospitals</div>
+                    <div class="chip" data-query="Petrol Pump">⛽ Petrol Pumps</div>
+                    <div class="chip" data-query="Shopping Malls">🛍️ Malls</div>
+                    <div class="chip" data-query="Bus Stop">🚌 Bus Stops</div>
+                    <div class="chip" data-query="ATM">🏧 ATMs</div>
+                </div>
+            </div>
+
+            <!-- Navigator Card -->
+            <div class="card col-main">
+                <div class="card-title"><span>🚀</span> Travel Navigator</div>
+                <div class="input-group">
+                    <input type="text" id="destinationInput" placeholder="Enter destination (e.g. Times Square)">
+                    <button class="btn-primary" id="btnDirections">Get Directions</button>
+                    <button class="btn-secondary" id="btnSave">⭐ Save</button>
+                </div>
+            </div>
+
+            <!-- Favorites Card -->
+            <div class="card col-side">
+                <div class="card-title"><span>💖</span> Saved Places</div>
+                <ul class="fav-list" id="favList">
+                    <li class="empty-state">No saved places yet</li>
+                </ul>
+            </div>
+
+            <!-- Share Card -->
+            <div class="card col-side">
+                <div class="card-title"><span>🔗</span> Broadcast Location</div>
+                <div class="share-grid">
+                    <button class="btn-secondary" id="btnCopy">📋 Copy Link</button>
+                    <button class="btn-secondary share-wa" id="btnWhatsapp">WhatsApp</button>
+                    <button class="btn-secondary share-tg" id="btnTelegram">Telegram</button>
+                    <button class="btn-secondary" id="btnSMS">💬 SMS</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Action completed successfully</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
